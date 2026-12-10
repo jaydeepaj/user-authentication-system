@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SecureAuth X — BCA Internship Project Report</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Open+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+    @page {
+      size: A4 portrait;
+      margin: 9mm 11mm 16mm 11mm;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: transparent;
+      color: #0f172a;
+      font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 10.5pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-break { page-break-before: always; }
+
+    /* ══════════════════════════════════════════════════════════════════
+       FIRST 4 PAGES STYLING (MATCHING OFFICIAL COLLEGE / UNIVERSITY FORMAT)
+       ══════════════════════════════════════════════════════════════════ */
+    .doc-page {
+      box-sizing: border-box;
+      width: 190mm;
+      height: 280mm;
+      max-height: 280mm;
+      border: none;
+      position: relative;
+      margin: 0 auto;
+      padding: 12mm 15mm 10mm 15mm;
+      page-break-after: always;
+      page-break-inside: avoid;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: transparent;
+    }
+
+    
+
+    .doc-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #000000;
+    }
+
+    /* Page 1 (Cover) Elements */
+    .p1-header {
+      text-align: center;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 13.5pt;
+      font-weight: bold;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .college-logo-wrap {
+      text-align: center;
+      margin: 6px 0;
+    }
+    .college-logo-wrap img {
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+    }
+
+    .p1-report-on {
+      text-align: center;
+      font-size: 14pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .p1-title-box {
+      text-align: center;
+    }
+    .p1-title {
+      font-size: 21pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      line-height: 1.25;
+    }
+    .p1-subtitle {
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .p1-sub-block {
+      text-align: center;
+      line-height: 1.35;
+    }
+    .p1-sub-label {
+      font-size: 12.5pt;
+      text-transform: uppercase;
+    }
+    .p1-sub-val {
+      font-size: 14.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .p1-submitted-by {
+      text-align: center;
+      line-height: 1.35;
+    }
+    .p1-submitted-by-grid {
+      display: inline-block;
+      text-align: left;
+      margin-top: 3px;
+      font-size: 13pt;
+    }
+    .p1-submitted-by-grid .item {
+      margin-bottom: 2px;
+    }
+
+    .p1-guidance {
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .p1-org {
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .p1-duration {
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .p1-footer-section {
+      text-align: center;
+      line-height: 1.3;
+    }
+    .p1-through {
+      font-size: 12.5pt;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .p1-principal-label {
+      font-size: 13pt;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .p1-principal-name {
+      font-size: 13.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .p1-college-bottom {
+      font-size: 11.5pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .p1-year {
+      font-size: 13pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Page 2 (Certificate) Elements */
+    .p2-header {
+      text-align: center;
+      line-height: 1.35;
+    }
+    .p2-sanstha {
+      font-size: 11.5pt;
+    }
+    .p2-college {
+      font-size: 17pt;
+      font-weight: bold;
+      margin: 3px 0;
+    }
+    .p2-dept {
+      font-size: 13.5pt;
+      font-weight: bold;
+    }
+    .p2-bca {
+      font-size: 12.5pt;
+      font-weight: bold;
+    }
+
+    .p2-title {
+      text-align: center;
+      font-size: 17pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 24px 0 20px 0;
+    }
+
+    .formal-body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 13pt;
+      line-height: 1.65;
+      text-align: justify;
+    }
+    .formal-body p {
+      margin-bottom: 14px;
+      text-indent: 32px;
+    }
+
+    .place-date-block {
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+
+    .sig-grid-p2 {
+      display: flex;
+      flex-direction: column;
+      gap: 70px;
+      margin-top: 55px;
+    }
+    .sig-row-p2 {
+      display: flex;
+      justify-content: space-between;
+    }
+    .sig-col-p2 {
+      font-size: 12pt;
+      font-weight: bold;
+    }
+    .sig-col-p2.right {
+      text-align: right;
+    }
+
+    .p2-footer {
+      text-align: center;
+      font-size: 11.5pt;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    /* Page 3 (Declaration) Elements */
+    .p3-header {
+      text-align: center;
+      line-height: 1.35;
+    }
+    .p3-title {
+      text-align: center;
+      font-size: 19pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 35px 0 25px 0;
+    }
+
+    .student-data-block {
+      font-size: 13pt;
+      font-weight: bold;
+      line-height: 2.2;
+      margin-top: 18px;
+    }
+
+    .p3-footer {
+      text-align: center;
+      line-height: 1.35;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+    .p3-footer-sanstha {
+      font-size: 11.5pt;
+    }
+    .p3-footer-college {
+      font-size: 16pt;
+      font-weight: bold;
+      margin-top: 2px;
+    }
+
+    /* Page 4 (Acknowledgement) Elements */
+    .p4-dept {
+      text-align: center;
+      font-size: 13.5pt;
+      font-weight: bold;
+    }
+    .p4-title {
+      text-align: center;
+      font-size: 19pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 30px 0 25px 0;
+    }
+
+    /* ══════════════════════════════════════════════════════════════════
+       REPORT BODY (TABLE OF CONTENTS + CHAPTERS 1 TO 7)
+       ══════════════════════════════════════════════════════════════════ */
+    .report-body-content {
+      padding: 6mm 4mm;
+    }
+
+    h1.chapter-header {
+      font-size: 16.5pt;
+      font-weight: 800;
+      color: #0b2239;
+      border-bottom: 2px solid #0284c7;
+      padding-bottom: 6px;
+      margin-top: 8px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #0369a1;
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    p { margin-bottom: 8px; text-align: justify; }
+
+    ul, ol { margin-left: 22px; margin-bottom: 10px; }
+    li { margin-bottom: 5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 9pt;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    th, td {
+      border: 1px solid #94a3b8;
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) { background-color: rgba(248, 250, 252, 0.7); }
+
+    pre, code { font-family: 'JetBrains Mono', Consolas, monospace; }
+    code { font-size: 9pt; }
+
+    pre {
+      background: #09131f;
+      color: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 7.4pt;
+      line-height: 1.4;
+      overflow-x: auto;
+      margin: 10px 0;
+      border: 1px solid #1e293b;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .callout-box {
+      background: rgba(240, 249, 255, 0.9);
+      border-left: 3.5px solid #0284c7;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin: 10px 0;
+      font-size: 9.5pt;
+    }
+
+    .feature-box {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin: 10px 0;
+      page-break-inside: avoid;
+    }
+
+    .feature-box h3 { margin-top: 0; color: #0369a1; }
+
+    .screenshot-block {
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin: 14px 0;
+      page-break-inside: avoid;
+    }
+
+    .screenshot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .screenshot-title { font-size: 10.5pt; font-weight: 700; color: #0f172a; }
+
+    .screenshot-route {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 7.5pt;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .screenshot-caption { font-size: 8.5pt; color: #475569; margin-bottom: 8px; }
+
+    .screenshot-image {
+      width: 100%;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      display: block;
+    }
+
+    .ascii-diagram {
+      background: rgba(248, 250, 252, 0.95);
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 7.5pt;
+    }
+
+    .simple-note {
+      font-size: 9pt;
+      color: #334155;
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+  
+    /* ══════════════════════════════════════════════════════════════════
+       REPEATING WATERMARK ON ALL PAGES (CHOSEN COLLEGE EMBLEM)
+       ══════════════════════════════════════════════════════════════════ */
+    .print-watermark {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 135mm;
+      height: 135mm;
+      background-image: url('college_watermark.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.12;
+      z-index: -999;
+      pointer-events: none;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="print-watermark"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- PAGE 1: TITLE / COVER PAGE                                 -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="doc-page">
+        <div class="doc-content">
+      <div class="p1-header">
+        SHIR SHAHAJI CHHATRAPATI MAHAVIDYALAY, DASARA CHOWK,<br>
+        KOLHAPUR
+      </div>
+
+      <div class="college-logo-wrap">
+        <img src="college_logo.png" alt="College Logo">
+      </div>
+
+      <div class="p1-report-on">
+        INTERNSHIP PROJECT REPORT ON,
+      </div>
+
+      <div class="p1-title-box">
+        <div class="p1-title">“SECUREAUTH X”</div>
+        <div class="p1-subtitle">A Secure Login, Multi-Factor Authentication and Session Management System</div>
+      </div>
+
+      <div class="p1-sub-block">
+        <div class="p1-sub-label">SUBMITTED TO,</div>
+        <div class="p1-sub-val">SHIVAJI UNIVERSITY, KOLHAPUR</div>
+      </div>
+
+      <div class="p1-sub-block">
+        <div class="p1-sub-label">FOR THE DEGREE OF</div>
+        <div class="p1-sub-val">BACHELOR OF COMPUTER APPLICATION (BCA)</div>
+      </div>
+
+      <div class="p1-submitted-by">
+        <div class="p1-sub-label">SUBMITTED BY,</div>
+        <div class="p1-submitted-by-grid">
+          <div class="item"><strong>Name:</strong> - Jaydeep Wajave</div>
+          <div class="item"><strong>Roll Number:</strong> - ------</div>
+        </div>
+      </div>
+
+      <div class="p1-guidance">
+        <div class="p1-sub-label">UNDER THE GUIDANCE OF,</div>
+        <div class="p1-sub-val" style="font-size: 13.5pt; margin-top: 2px;">Asst. Prof. Miss. Swati B. Patil</div>
+      </div>
+
+      <div class="p1-org">
+        <div class="p1-sub-label">INTERNSHIP ORGANIZATION</div>
+        <div class="p1-sub-val" style="font-size: 13.5pt; margin-top: 2px;">TechSpire Solutions Pvt. Ltd., Kolhapur</div>
+      </div>
+
+      <div class="p1-duration">
+        <div class="p1-sub-label">INTERNSHIP DURATION</div>
+        <div style="font-size: 12pt; margin-top: 2px;">01 December 2025 to 15 March 2026</div>
+      </div>
+
+      <div class="p1-footer-section">
+        <div class="p1-through">THROUGH</div>
+        <div class="p1-principal-label">THE PRINCIPAL</div>
+        <div class="p1-principal-name">PROF.DR.R.K.SHANEDIWAN</div>
+        <div class="p1-college-bottom">SHRI SHAHAJI CHHATRAPATI MAHAVIDYALAYA, KOLHAPUR</div>
+        <div class="p1-year">ACADEMICYEAR2026-27</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- PAGE 2: CERTIFICATE OF INTERNSHIP                          -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="doc-page">
+        <div class="doc-content">
+      <div>
+        <div class="p2-header">
+          <div class="p2-sanstha">Shri Shahu Chhatrapati Shikshan Sansthas</div>
+          <div class="p2-college">Shri Shahaji Chhatrapati Mahavidyalaya, Kolhapur</div>
+          <div class="p2-dept">Department of BCA</div>
+          <div class="p2-bca">(BACHELOR OF COMPUTER APPLICATION)</div>
+        </div>
+
+        <div class="p2-title">CERTIFICATE OF INTERNSHIP</div>
+
+        <div class="formal-body">
+          <p>
+            This is to certify that <strong>Jaydeep Wajave</strong>, student of <strong>Bachelor of Computer Applications (BCA)</strong> from <strong>Shri Shahaji Chhatrapati Mahavidyalaya, Kolhapur</strong>, has successfully completed an internship with <strong>TechSpire Solutions Pvt. Ltd., Kolhapur</strong>.
+          </p>
+          <p>
+            The internship was conducted from <strong>01 December 2025 to 15 March 2026</strong>, during which the student worked on the project <strong>“SecureAuth X: A Secure Login, Multi-Factor Authentication and Session Management System”</strong>.
+          </p>
+          <p>
+            Throughout the internship, <strong>Jaydeep Wajave</strong> was found to be <strong>hardworking, sincere, punctual, and dedicated</strong> towards the assigned responsibilities. The student successfully completed the project requirements under our guidance.
+          </p>
+        </div>
+
+        <div class="place-date-block">
+          <div>Place-Kolhapur</div>
+          <div style="margin-top: 6px;">Date-</div>
+        </div>
+
+        <div class="sig-grid-p2">
+          <div class="sig-row-p2">
+            <div class="sig-col-p2">Internal Examiner</div>
+            <div class="sig-col-p2 right">External Examiner</div>
+          </div>
+          <div class="sig-row-p2">
+            <div class="sig-col-p2">Project Guide</div>
+            <div class="sig-col-p2 right">BCA Coordinator</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p2-footer">
+        Shri Shahu Chhatrapati Shikshan Sanstha’s
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- PAGE 3: DECLARATION                                        -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="doc-page">
+        <div class="doc-content">
+      <div>
+        <div class="p3-header">
+          <div class="p2-college">Shri Shahaji Chhatrapati Mahavidyalaya, Kolhapur</div>
+          <div class="p2-dept">Department of BCA</div>
+        </div>
+
+        <div class="p3-title">DECLARATION</div>
+
+        <div class="formal-body">
+          <p>
+            I hereby declare that the internship project titled <strong>“SecureAuth X: A Secure Login, Multi-Factor Authentication and Session Management System”</strong> is my original work carried out during my internship at <strong>TechSpire Solutions Pvt. Ltd., Kolhapur</strong> under the guidance of <strong>Asst. Prof. Miss. Swati B. Patil</strong>.
+          </p>
+          <p>
+            I confirm that the work presented in this report has been completed by me and has not been copied from any other student's project or previously submitted to any institution for academic credit. All sources of information and ideas used in this project have been properly acknowledged.
+          </p>
+          <p>
+            I accept responsibility for the originality and authenticity of the work presented in this report.
+          </p>
+        </div>
+
+        <div class="student-data-block">
+          <div>Student Name: Jaydeep Wajave</div>
+          <div>Roll No.: ------</div>
+          <div>Course: Bachelor of Computer Applications (BCA)</div>
+          <div style="margin-top: 14px;">Date: ____________</div>
+          <div>Place: ____________</div>
+          <div style="margin-top: 14px;">Signature: ____________________</div>
+        </div>
+      </div>
+
+      <div class="p3-footer">
+        <div class="p3-footer-sanstha">Shri Shahu Chhatrapati Shikshan Sanstha’s</div>
+        <div class="p3-footer-college">Shri Shahaji Chhatrapati Mahavidyalaya, Kolhapur</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- PAGE 4: ACKNOWLEDGEMENT                                    -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="doc-page">
+        <div class="doc-content">
+      <div>
+        <div class="p4-dept">Department of BCA</div>
+
+        <div class="p4-title">ACKNOWLEDGEMENT</div>
+
+        <div class="formal-body">
+          <p>
+            I sincerely express my gratitude to <strong>Shri Shahaji Chhatrapati Mahavidyalaya, Kolhapur</strong> and the <strong>Department of Computer Applications (BCA)</strong> for providing me the opportunity to complete my internship.
+          </p>
+          <p>
+            I am thankful to my project guide <strong>Asst. Prof. Miss. Swati B. Patil</strong> and internship internal and external examiner for their valuable guidance, support, and encouragement throughout the project.
+          </p>
+          <p>
+            I also thank <strong>TechSpire Solutions Pvt. Ltd., Kolhapur</strong>, my faculty members, friends, and family for their continuous support and cooperation in successfully completing this internship.
+          </p>
+        </div>
+
+        <div class="student-data-block">
+          <div>Student Name: Jaydeep Wajave</div>
+          <div>Roll No.: ------</div>
+          <div>Course: Bachelor of Computer Applications (BCA)</div>
+          <div style="margin-top: 14px;">Date: ____________</div>
+          <div>Place: ____________</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- REPORT BODY: TABLE OF CONTENTS & CHAPTERS 1 TO 7          -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <div class="report-body-content">
+    <div class="page-break"></div>
+    <h1 class="chapter-header">Table of Contents</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 10%; text-align: center;">S.N.</th>
+        <th style="width: 75%;">Title / Chapter</th>
+        <th style="width: 15%; text-align: center;">Page</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align: center;"><strong>1.</strong></td>
+        <td>
+          <strong>Chapter 1: Introduction</strong><br>
+          &emsp;1.1 Background of the Problem<br>
+          &emsp;1.2 Existing System and Its Limitations<br>
+          &emsp;1.3 Objective of the Project<br>
+          &emsp;1.4 Scope of the Project<br>
+          &emsp;1.5 Key Security Features in Simple Words
+        </td>
+        <td style="text-align: center;">3</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;"><strong>2.</strong></td>
+        <td>
+          <strong>Chapter 2: System Study / Proposed System</strong><br>
+          &emsp;2.1 Software Development Model (Agile Iterative Model)<br>
+          &emsp;2.2 Proposed System<br>
+          &emsp;2.3 Feasibility Study (Technical, Operational, Economic)
+        </td>
+        <td style="text-align: center;">6</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;"><strong>3.</strong></td>
+        <td>
+          <strong>Chapter 3: Requirement Analysis</strong><br>
+          &emsp;3.1 Functional Requirements (FR-01 to FR-10)<br>
+          &emsp;3.2 Non-Functional Requirements<br>
+          &emsp;3.3 Hardware and Software Requirements
+        </td>
+        <td style="text-align: center;">8</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;"><strong>4.</strong></td>
+        <td>
+          <strong>Chapter 4: System Design</strong><br>
+          &emsp;4.1 System Architecture Diagram / DFD (Level 0 and Level 1)<br>
+          &emsp;4.2 UML Diagrams (Use Case, Class, Sequence)<br>
+          &emsp;4.3 Database Design (ER Diagram and Indexing)
+        </td>
+        <td style="text-align: center;">12</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;"><strong>5.</strong></td>
+        <td>
+          <strong>Chapter 5: Implementation and Visual Workflow</strong><br>
+          &emsp;5.1 How the Website Works<br>
+          &emsp;5.2 Module-wise Screenshots (9 Key Views)<br>
+          &emsp;5.3 Security Incident Case Studies<br>
+          &emsp;5.4 Core Implementation Code Snippets
+        </td>
+        <td style="text-align: center;">16</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;"><strong>6.</strong></td>
+        <td>
+          <strong>Chapter 6: Testing</strong><br>
+          &emsp;6.1 Testing Methodology<br>
+          &emsp;6.2 Test Cases Execution Table
+        </td>
+        <td style="text-align: center;">25</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;"><strong>7.</strong></td>
+        <td>
+          <strong>Chapter 7: Conclusion and Future Scope</strong><br>
+          &emsp;7.1 Summary of Work<br>
+          &emsp;7.2 Limitations<br>
+          &emsp;7.3 Learning Outcomes<br>
+          &emsp;7.4 Possible Enhancements
+        </td>
+        <td style="text-align: center;">27</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;"><strong>8.</strong></td>
+        <td>
+          <strong>References</strong>
+        </td>
+        <td style="text-align: center;">29</td>
+      </tr>
+      <tr>
+        <td style="text-align: center;"><strong>9.</strong></td>
+        <td>
+          <strong>Appendices</strong><br>
+          &emsp;Appendix 1: Source Code Structure<br>
+          &emsp;Appendix 2: Internship Completion Certificate Template<br>
+          &emsp;Appendix 3: Academic Guide and Student Meet Record
+        </td>
+        <td style="text-align: center;">30</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h1 class="chapter-header">Chapter 1: Introduction</h1>
+
+  <h2>1.1 Background of the Problem</h2>
+  <p>Today almost every website needs a login system. Login is the first door of the application. If this door is weak, an attacker can enter the account and steal personal data.</p>
+  <p>Many real-life data leaks happen because of weak or stolen passwords. Reports such as the Verizon Data Breach Investigations Report and the OWASP Top 10 show that a large number of attacks start from password problems. A password-only login is not enough, because:</p>
+  <ul>
+    <li>Attackers can try many passwords automatically (brute-force attack).</li>
+    <li>Stolen email-password lists can be reused on other websites (credential stuffing).</li>
+    <li>A stolen session token can let someone stay logged in as the user (session hijacking).</li>
+    <li>Hidden form attacks can make a browser send unwanted requests (CSRF).</li>
+    <li>Malicious scripts on a page can steal data from the browser (XSS).</li>
+  </ul>
+  <p>Because of these problems, a modern login system should not trust only one password. It should check extra proof of identity, keep login sessions under control, and stop attacks automatically. This idea is often called a <strong>zero-trust</strong> approach: never trust a login completely until it is verified in more than one way.</p>
+  <p><strong>SecureAuth X</strong> was built to solve this problem in a student-friendly but professional way. It is a web application that provides safe registration, login, email OTP, multi-factor authentication, password recovery, session control, login history, and admin monitoring.</p>
+
+  <h2>1.2 Existing System and Its Limitations</h2>
+  <p>In many college projects and small websites, login is made in a simple way. The existing type of system has these limitations:</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 28%;">Limitation</th>
+        <th>What happens</th>
+        <th>Why it is unsafe</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Only one password</strong></td>
+        <td>The user logs in with email and password only.</td>
+        <td>If the password is leaked, the attacker gets full access immediately.</td>
+      </tr>
+      <tr>
+        <td><strong>Token stored in browser storage</strong></td>
+        <td>Login tokens are saved in <code>localStorage</code>.</td>
+        <td>A script attack (XSS) can copy the token and steal the session.</td>
+      </tr>
+      <tr>
+        <td><strong>Same token for a long time</strong></td>
+        <td>One token stays valid for many days.</td>
+        <td>If stolen, the attacker can keep using it until it expires.</td>
+      </tr>
+      <tr>
+        <td><strong>No account lockout</strong></td>
+        <td>Unlimited wrong password attempts are allowed.</td>
+        <td>Bots can keep guessing passwords without stopping.</td>
+      </tr>
+      <tr>
+        <td><strong>No session view</strong></td>
+        <td>Users cannot see where they are logged in.</td>
+        <td>A login from another city or device can stay hidden.</td>
+      </tr>
+      <tr>
+        <td><strong>No security records</strong></td>
+        <td>Failed logins and attacks are not stored.</td>
+        <td>Admin cannot study incidents or prove what happened.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>These gaps show that a simple login module is not enough for a cyber security project. A better system is needed.</p>
+
+  <h2>1.3 Objective of the Project</h2>
+  <p>The main objective of <strong>SecureAuth X</strong> is to design, develop and test a secure authentication platform for web applications. The project is built using:</p>
+  <ul>
+    <li><strong>Backend:</strong> FastAPI with Python 3.11</li>
+    <li><strong>Frontend:</strong> React 18, HTML5, CSS3 and JavaScript</li>
+    <li><strong>Database:</strong> MongoDB</li>
+  </ul>
+  <p>This is <strong>not</strong> a MERN project. Express.js and Node.js are not used as the backend. FastAPI is used because it is fast, easy to document, and suitable for REST APIs.</p>
+  <p>The project objectives are:</p>
+  <ol>
+    <li>To create a complete user registration and login system with email verification.</li>
+    <li>To add Multi-Factor Authentication (MFA) using Google Authenticator / Authy and backup codes.</li>
+    <li>To protect login using JWT access tokens and rotating refresh tokens stored in safe cookies.</li>
+    <li>To lock an account after 5 wrong password attempts.</li>
+    <li>To allow users to see active devices and logout remote sessions.</li>
+    <li>To send password reset links in a safe way without showing the old password.</li>
+    <li>To give an admin panel for user control, alerts and audit logs.</li>
+    <li>To follow OWASP Top 10 ideas such as broken authentication, CSRF and injection protection.</li>
+  </ol>
+
+  <h2>1.4 Scope of the Project</h2>
+  <p><strong>What the project includes:</strong></p>
+  <ul>
+    <li>New user signup with first name, last name, email and strong password.</li>
+    <li>Email OTP verification before the account becomes active.</li>
+    <li>Login with password plus optional MFA.</li>
+    <li>Forgot password and reset password using email.</li>
+    <li>User dashboard, security settings, session list and login history.</li>
+    <li>Admin dashboard for blocking users, changing roles, viewing alerts and logs.</li>
+  </ul>
+  <p><strong>What is outside the current scope:</strong></p>
+  <ul>
+    <li>Fingerprint / Face ID hardware keys (WebAuthn) are planned for the future.</li>
+    <li>Company Single Sign-On with Google or Microsoft is not included yet.</li>
+    <li>This project is an internship/college demonstration system, not a paid commercial product.</li>
+  </ul>
+
+  <h2>1.5 Key Security Features in Simple Words</h2>
+  <p>This section explains the security features used in SecureAuth X. For viva, remember three points for each feature: <em>what it does</em>, <em>why it is used</em>, and <em>how it improves security</em>.</p>
+
+  <div class="feature-box">
+    <h3>1.5.1 Email Verification</h3>
+    <p><strong>What it does:</strong> After signup, the system sends a 6-digit OTP to the user’s email. The account is activated only after the correct OTP is entered.</p>
+    <p><strong>Why it is used:</strong> Anyone can type a fake email. Verification proves that the email really belongs to the user.</p>
+    <p><strong>How it improves security:</strong> Attackers cannot create accounts with other people’s emails. Spam and fake users are reduced.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>1.5.2 OTP Authentication</h3>
+    <p><strong>What it does:</strong> OTP means One-Time Password. It is a short code that works only once and only for a short time (about 10 minutes).</p>
+    <p><strong>Why it is used:</strong> A normal password can be reused. An OTP becomes useless after it expires or is used.</p>
+    <p><strong>How it improves security:</strong> Even if someone reads an old OTP, they cannot use it later. The OTP is stored in hashed form, not as plain text.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>1.5.3 Multi-Factor Authentication (MFA)</h3>
+    <p><strong>What it does:</strong> After the password is correct, the user must also enter a 6-digit code from Google Authenticator or Authy. Backup codes are also given for emergency use.</p>
+    <p><strong>Why it is used:</strong> Password is “something you know”. Phone app code is “something you have”. Two proofs are safer than one.</p>
+    <p><strong>How it improves security:</strong> A stolen password is not enough. The attacker also needs the user’s phone app or a unused backup code.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>1.5.4 JWT Authentication</h3>
+    <p><strong>What it does:</strong> JWT (JSON Web Token) is a signed digital pass. After login, the server gives a short-lived access token (about 15 minutes). The frontend sends this token with API requests to prove identity.</p>
+    <p><strong>Why it is used:</strong> The server should not ask email and password on every click. A token is a safe temporary proof.</p>
+    <p><strong>How it improves security:</strong> The access token expires quickly. If stolen, the damage window is small. The token is signed, so it cannot be changed by the attacker.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>1.5.5 Password Recovery</h3>
+    <p><strong>What it does:</strong> If a user forgets the password, the system sends a reset link/token to email. The token works only once and expires in 15 minutes. The new password is saved only after hashing.</p>
+    <p><strong>Why it is used:</strong> Users forget passwords. Support staff should never see the old password.</p>
+    <p><strong>How it improves security:</strong> Passwords are never sent in email. A stolen old reset link cannot be used after expiry or after one use.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>1.5.6 Session Management</h3>
+    <p><strong>What it does:</strong> Each login creates a session record with browser, operating system, IP address and time. The user can logout one device or all devices.</p>
+    <p><strong>Why it is used:</strong> A user may forget a login on a college computer or a stolen laptop.</p>
+    <p><strong>How it improves security:</strong> Suspicious devices can be removed immediately. Stolen refresh tokens linked to that session stop working.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>1.5.7 Login History</h3>
+    <p><strong>What it does:</strong> The system stores past login attempts with success/failure, IP, device and time.</p>
+    <p><strong>Why it is used:</strong> Users should know if someone tried to enter their account.</p>
+    <p><strong>How it improves security:</strong> Strange logins (unknown city, unknown device, many failures) become visible. This helps both the user and the admin.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>1.5.8 Security Alerts</h3>
+    <p><strong>What it does:</strong> Important events such as failed login, failed MFA, or reuse of an old refresh token are saved as alerts with severity: LOW, MEDIUM, HIGH or CRITICAL.</p>
+    <p><strong>Why it is used:</strong> Admin needs a simple list of problems instead of searching raw logs.</p>
+    <p><strong>How it improves security:</strong> Attacks are noticed early. Admin can block the user and mark the alert as resolved.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>1.5.9 Rate Limiting and Account Lockout</h3>
+    <p><strong>What it does:</strong> Rate limiting means the server does not accept too many requests in a short time. In this project, login is also locked for 30 minutes after 5 wrong passwords.</p>
+    <p><strong>Why it is used:</strong> Bots can send hundreds of password guesses per second.</p>
+    <p><strong>How it improves security:</strong> Guessing becomes slow and expensive. After lockout, extra attempts are rejected without checking the password hash again.</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>1.5.10 CSRF Protection</h3>
+    <p><strong>What it does:</strong> CSRF (Cross-Site Request Forgery) is an attack where another website tries to use your already-open login to change password or delete data. SecureAuth X uses a double-submit cookie: the same CSRF token is sent in a cookie and in a request header. Both must match.</p>
+    <p><strong>Why it is used:</strong> A browser automatically sends cookies to the same site. Extra header check proves that the request came from our React app.</p>
+    <p><strong>How it improves security:</strong> A fake form on another website cannot guess the CSRF header, so dangerous POST/PUT/DELETE requests are blocked.</p>
+  </div>
+
+  <div class="page-break"></div>
+  <h1 class="chapter-header">Chapter 2: System Study / Proposed System</h1>
+
+  <h2>2.1 Software Development Model</h2>
+  <p>This project followed the <strong>Agile Iterative Model</strong>. Work was divided into short sprints. After each sprint, the feature was tested and then the next security layer was added. This method is useful for internship projects because mistakes can be corrected early.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Sprint</th>
+        <th>Work Done</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sprint 1</strong><br>Architecture and password security</td>
+        <td>MongoDB collections, FastAPI project structure, Bcrypt password hashing, JWT access token and refresh token design.</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 2</strong><br>Authentication and MFA</td>
+        <td>Registration, SMTP email OTP, TOTP QR code for Google Authenticator, backup recovery codes.</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 3</strong><br>Attack control and sessions</td>
+        <td>5-attempt account lockout, device information parser, CSRF double-submit cookie check.</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 4</strong><br>Frontend</td>
+        <td>React 18 pages, dark cyber theme, Axios interceptors for silent token refresh, Recharts graphs.</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 5</strong><br>Testing and deployment</td>
+        <td>Pytest-based API testing, manual security tests, Nginx reverse proxy, Docker Compose setup.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.2 Proposed System</h2>
+  <p>The proposed system is a two-part web application:</p>
+  <ol>
+    <li><strong>React 18 frontend</strong> — screens that the user sees (login, register, dashboard, MFA, admin).</li>
+    <li><strong>FastAPI backend</strong> — APIs that check identity, save data in MongoDB, and send emails.</li>
+  </ol>
+  <p>Nginx can sit in front of both parts and provide HTTPS. Email is sent through an SMTP server (for example Gmail SMTP) using the Python email service.</p>
+  <div class="callout-box">
+    <strong>Simple meaning:</strong> The browser talks to FastAPI. FastAPI talks to MongoDB and email. React never talks to the database directly. This keeps secrets on the server.
+  </div>
+
+  <h2>2.3 Feasibility Study</h2>
+
+  <h3>2.3.1 Technical Feasibility</h3>
+  <p>The selected tools are free, popular and well documented:</p>
+  <ul>
+    <li>Python 3.11 and FastAPI for REST APIs.</li>
+    <li>React 18, HTML5, CSS3 and JavaScript for the user interface.</li>
+    <li>MongoDB for flexible document storage.</li>
+    <li>Libraries such as Passlib (Bcrypt), PyOTP, python-jose / PyJWT, and Motor (async MongoDB driver).</li>
+  </ul>
+  <p>All of these run on a normal student laptop. JWT tokens also make it easy to grow the system later behind Nginx. Therefore the project is technically feasible.</p>
+
+  <h3>2.3.2 Operational Feasibility</h3>
+  <p>The website is designed so that a normal user can use it without reading a long manual:</p>
+  <ul>
+    <li>Password strength is shown while typing.</li>
+    <li>MFA setup uses a QR code, which is easy to scan.</li>
+    <li>When the 15-minute access token expires, React refreshes it in the background. The user does not need to login again immediately.</li>
+    <li>Admin sees graphs and alerts on one screen.</li>
+  </ul>
+  <p>Because the steps are clear, operational feasibility is high.</p>
+
+  <h3>2.3.3 Economic Feasibility</h3>
+  <p>All main technologies are open source. There is no licence fee for FastAPI, React, MongoDB Community, Python, or VS Code. The system can run on a low-cost computer or a small cloud server. For a college internship, the cost is almost zero except for internet and optional cloud hosting. Therefore the project is economically feasible.</p>
+
+  <div class="page-break"></div>
+  <h1 class="chapter-header">Chapter 3: Requirement Analysis</h1>
+
+  <h2>3.1 Functional Requirements (FR)</h2>
+  <p>Functional requirements describe what the system must do. Each requirement below also explains why it is needed and how it helps security.</p>
+
+  <h3>3.1.1 FR-01 User Registration</h3>
+  <p><strong>What it does:</strong> A new user enters first name, last name, email and a strong password. The password must contain uppercase, lowercase, number and special character.</p>
+  <p><strong>Why it is used:</strong> Every user needs a unique account.</p>
+  <p><strong>How it improves security:</strong> Weak passwords like <code>12345</code> are rejected. This makes guessing harder.</p>
+
+  <h3>3.1.2 FR-02 Email Verification</h3>
+  <p><strong>What it does:</strong> The backend creates a 6-digit OTP, stores its hash, and emails it. The OTP is valid for 10 minutes. Login is not fully allowed until verification is complete.</p>
+  <p><strong>Why it is used:</strong> To confirm the email address is real.</p>
+  <p><strong>How it improves security:</strong> Fake or stolen emails cannot complete signup easily.</p>
+
+  <h3>3.1.3 FR-03 Primary Login</h3>
+  <p><strong>What it does:</strong> The user enters email and password. FastAPI finds the user in MongoDB and checks the password using Bcrypt.</p>
+  <p><strong>Why it is used:</strong> This is the first identity check.</p>
+  <p><strong>How it improves security:</strong> Passwords are compared in a constant-time way, so attackers cannot measure tiny time differences to guess characters. Failed attempts are counted.</p>
+
+  <h3>3.1.4 FR-04 Account Lockout</h3>
+  <p><strong>What it does:</strong> After 5 wrong passwords, the account is locked for 30 minutes. A MEDIUM security alert is created.</p>
+  <p><strong>Why it is used:</strong> To stop password-guessing bots.</p>
+  <p><strong>How it improves security:</strong> Unlimited guessing is blocked. During lockout the server does not keep doing heavy password hashing.</p>
+
+  <h3>3.1.5 FR-05 Multi-Factor Authentication</h3>
+  <p><strong>What it does:</strong> The system creates a TOTP secret and a QR code. The user scans it in Google Authenticator or Authy. Eight backup codes are also generated. Backup codes are stored as SHA-256 hashes.</p>
+  <p><strong>Why it is used:</strong> Password alone is not enough.</p>
+  <p><strong>How it improves security:</strong> A second factor is required. A used backup code is deleted, so it cannot be reused.</p>
+
+  <h3>3.1.6 FR-06 Dual-Token Rotation (JWT)</h3>
+  <p><strong>What it does:</strong> After successful login, the API gives a 15-minute JWT access token and a 7-day refresh token. The refresh token is stored in an HttpOnly cookie. When refresh is used, a new refresh token is issued and the old one is marked as used. If an already-used token comes again, all sessions of that user are closed.</p>
+  <p><strong>Why it is used:</strong> Long-lived tokens are dangerous if stolen.</p>
+  <p><strong>How it improves security:</strong> Short access tokens reduce damage. HttpOnly cookies cannot be read by JavaScript. Token reuse is treated as theft.</p>
+
+  <h3>3.1.7 FR-07 Session Management</h3>
+  <p><strong>What it does:</strong> The server reads the browser User-Agent and IP, then shows active sessions. The user can revoke one session or all sessions.</p>
+  <p><strong>Why it is used:</strong> Users should control where they are logged in.</p>
+  <p><strong>How it improves security:</strong> A stolen laptop session can be killed from another device.</p>
+
+  <h3>3.1.8 FR-08 Password Recovery</h3>
+  <p><strong>What it does:</strong> A hashed reset token is emailed. It is valid for 15 minutes and can be used only once.</p>
+  <p><strong>Why it is used:</strong> Users forget passwords.</p>
+  <p><strong>How it improves security:</strong> The old password is never emailed. Reset tokens cannot be reused.</p>
+
+  <h3>3.1.9 FR-09 Threat / Security Alerts</h3>
+  <p><strong>What it does:</strong> Events like FAILED_LOGIN, MFA_FAILED and REFRESH_TOKEN_REUSE are saved with a severity level.</p>
+  <p><strong>Why it is used:</strong> Admin needs a clear warning list.</p>
+  <p><strong>How it improves security:</strong> Attacks are recorded and can be closed after review.</p>
+
+  <h3>3.1.10 FR-10 Admin Governance</h3>
+  <p><strong>What it does:</strong> Admin can search users, block/unblock, delete, change role, view audit logs and resolve alerts.</p>
+  <p><strong>Why it is used:</strong> A platform needs a responsible operator.</p>
+  <p><strong>How it improves security:</strong> A hacked or abusive account can be blocked quickly. Only Admin role can open admin APIs.</p>
+
+  <h2>3.2 Non-Functional Requirements (NFR)</h2>
+  <p>Non-functional requirements describe quality, not a single button or screen.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>NFR</th>
+        <th>Simple explanation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>NFR-01 Security</strong></td>
+        <td>Passwords are hashed with Bcrypt (cost factor 12). CSRF is checked on POST, PUT, PATCH and DELETE. Security headers such as X-Frame-Options and HSTS are added by FastAPI middleware.</td>
+      </tr>
+      <tr>
+        <td><strong>NFR-02 Performance</strong></td>
+        <td>Normal API calls should respond in less than about 200 milliseconds on a local machine.</td>
+      </tr>
+      <tr>
+        <td><strong>NFR-03 Reliability</strong></td>
+        <td>Expired OTPs are removed using MongoDB TTL indexes, so old codes do not stay forever.</td>
+      </tr>
+      <tr>
+        <td><strong>NFR-04 Injection protection</strong></td>
+        <td>API input is validated with Pydantic models. Dangerous MongoDB operators are not accepted as free user input.</td>
+      </tr>
+      <tr>
+        <td><strong>NFR-05 Usability</strong></td>
+        <td>The UI uses a modern dark theme with Tailwind CSS and smooth motion. Forms show clear error messages.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3.3 Hardware and Software Requirements</h2>
+  <h3>3.3.1 Hardware Requirements</h3>
+  <ul>
+    <li>Processor: Intel Core i3 / AMD Ryzen 3 or higher (2.0 GHz+)</li>
+    <li>RAM: 8 GB minimum (16 GB recommended if Docker is used)</li>
+    <li>Disk: 10 GB free space</li>
+  </ul>
+  <h3>3.3.2 Software Requirements</h3>
+  <ul>
+    <li>Python 3.11 and FastAPI (Uvicorn server)</li>
+    <li>MongoDB 7.0 or later</li>
+    <li>Node.js is used only as a build tool for the React + Vite frontend, not as the API backend</li>
+    <li>React 18, HTML5, CSS3, JavaScript</li>
+    <li>Vite, Docker Desktop (optional), Nginx (optional)</li>
+    <li>VS Code, Google Authenticator or Authy mobile app</li>
+    <li>Modern browser such as Chrome or Edge</li>
+  </ul>
+
+  <div class="page-break"></div>
+  <h1 class="chapter-header">Chapter 4: System Design</h1>
+
+  <h2>4.1 System Architecture Diagram / DFD</h2>
+  <h3>4.1.1 Three-Tier Architecture</h3>
+  <p>The system has three layers: browser, application server, and database.</p>
+  <div class="ascii-diagram">
+    <pre>
+[ Web Browser (React 18) ]  --HTTPS--&gt;  [ Nginx Reverse Proxy (:80 / :443) ]
+                                                 |
+                    +----------------------------+----------------------------+
+                    |                                                         |
+                    v                                                         v
+     [ React Frontend (HTML5, CSS3, JS) ]                    [ FastAPI Python 3.11 (:5000) ]
+        - Login, Register, Dashboard pages                      - JWT and CSRF checks
+        - Axios API calls                                       - Rate / lockout rules
+        - Charts (Recharts)                                     - Security headers
+                                                                - Input validation
+                                                                         |
+                                    +------------------------------------+------------------------------------+
+                                    |                                                                         |
+                                    v                                                                         v
+                         [ MongoDB (:27017) ]                                                   [ SMTP Email Server ]
+                         - users, sessions, tokens                                              - OTP and reset emails
+                         - securityalerts, auditlogs                                            - Python email service
+    </pre>
+  </div>
+  <p class="simple-note">Simple meaning: React shows screens. FastAPI makes decisions. MongoDB stores data. Email sends OTP.</p>
+
+  <h3>4.1.2 DFD Level 0 (Context Diagram)</h3>
+  <p>Level 0 shows the whole system as one box.</p>
+  <div class="ascii-diagram">
+    <pre>
+          User / Admin
+               |
+               |  Register, Login, OTP, MFA, Sessions, Alerts
+               v
+     +----------------------+
+     |    SecureAuth X      |
+     | (FastAPI + React +   |
+     |      MongoDB)        |
+     +----------+-----------+
+                |
+                |  Save / read users, sessions, logs
+                v
+            MongoDB
+                +
+                |  Send OTP / reset mail
+                v
+           Email SMTP
+    </pre>
+  </div>
+
+  <h3>4.1.3 DFD Level 1</h3>
+  <p>Level 1 splits the system into main processes.</p>
+  <div class="ascii-diagram">
+    <pre>
+  User --&gt; 1.0 Register &amp; Verify OTP --&gt; users / otps collections + Email
+  User --&gt; 2.0 Login &amp; Lockout Check --&gt; users collection
+  User --&gt; 3.0 MFA Verify --&gt; users (mfaSecret / backup codes)
+  Process 2.0 / 3.0 --&gt; 4.0 Create Session &amp; Tokens --&gt; sessions / refreshtokens
+  User --&gt; 5.0 Manage Sessions &amp; Password --&gt; sessions / users
+  Admin --&gt; 6.0 Admin Control --&gt; users / securityalerts / auditlogs
+    </pre>
+  </div>
+
+  <h2>4.2 UML Diagrams</h2>
+  <h3>4.2.1 Use Case Diagram</h3>
+  <p>A use case diagram shows what each type of user can do.</p>
+  <div class="ascii-diagram">
+    <pre>
++------------------------------------------------------------------+
+|                    SecureAuth X System Boundary                  |
+|                                                                  |
+|  ( Register and Verify Email OTP )  &lt;----------- User            |
+|  ( Login with lockout protection )  &lt;----------- User            |
+|  ( Enroll / Verify MFA or backup )  &lt;----------- User            |
+|  ( Manage active device sessions )  &lt;----------- User            |
+|  ( View login history )             &lt;----------- User            |
+|  ( Reset forgot password )          &lt;----------- User            |
+|                                                    ^             |
+|                                                    | Admin also  |
+|  ( View platform health )           &lt;----------- Admin           |
+|  ( Block / delete / change role )   &lt;----------- Admin           |
+|  ( Resolve security alerts )        &lt;----------- Admin           |
+|  ( Inspect audit logs )             &lt;----------- Admin           |
++------------------------------------------------------------------+
+    </pre>
+  </div>
+
+  <h3>4.2.2 Class Diagram</h3>
+  <p>In MongoDB we store documents, not SQL tables. The class diagram still helps to show fields and relationships.</p>
+  <div class="ascii-diagram">
+    <pre>
++--------------------------------+          +---------------------------------+
+|              User              |          |             Session             |
++--------------------------------+          +---------------------------------+
+| _id: ObjectId                  | 1      * | _id: ObjectId                   |
+| email: String (unique)         +----------+ userId: ObjectId                |
+| password: String (hash)        |          | sessionToken: String            |
+| role: User / Admin             |          | ipAddress: String               |
+| isVerified: Boolean            |          | deviceInfo: Object              |
+| loginAttempts: Number          |          | isActive: Boolean               |
+| lockUntil: Date                |          | lastActiveAt: Date              |
+| mfaEnabled: Boolean            |          +---------------------------------+
+| mfaSecret: String              |                           |
+| mfaBackupCodes: Array          |                           | 1
+| isBlocked: Boolean             |                           |
++--------------------------------+                           v *
+                                 +---------------------------------+
+                                 |          RefreshToken           |
+                                 +---------------------------------+
+                                 | userId, sessionId, tokenHash    |
+                                 | isUsed, isRevoked, expiresAt    |
+                                 +---------------------------------+
+    </pre>
+  </div>
+
+  <h3>4.2.3 Sequence Diagram (Login and MFA)</h3>
+  <p>This diagram shows the step-by-step talk between React, FastAPI and MongoDB.</p>
+  <div class="ascii-diagram">
+    <pre>
+React Client                 FastAPI Backend (:5000)              MongoDB
+     |                                |                              |
+     |-- 1. POST /api/auth/login ----&gt;|                              |
+     |   email + password             |-- 2. Find user by email ----&gt;|
+     |                                |&lt;-- 3. User + password hash --|
+     |                        [Check lockout]                        |
+     |                        [Verify password]                      |
+     |                        [If MFA on, wait]                      |
+     |&lt;-- 4. MFA required ------------|                              |
+     |-- 5. POST /mfa/verify --------&gt;|                              |
+     |   6-digit TOTP                 |-- 6. Read MFA secret -------&gt;|
+     |                                |&lt;-- 7. Secret / backup -------|
+     |                        [Create session]                       |
+     |                        [Issue JWT + refresh]                  |
+     |&lt;-- 8. Access JWT + CSRF -------|                              |
+     |    Cookie: HttpOnly refresh    |                              |
+    </pre>
+  </div>
+
+  <h2>4.3 Database Design (ER Diagram)</h2>
+  <p>MongoDB collections used in SecureAuth X are listed below.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Collection</th>
+        <th>Important fields</th>
+        <th>Indexes / notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>users</strong></td>
+        <td>_id, email, password, role, isVerified, loginAttempts, lockUntil, mfaEnabled, mfaSecret, mfaBackupCodes, isBlocked</td>
+        <td>Unique index on email. Password and MFA secret are never sent back in API responses.</td>
+      </tr>
+      <tr>
+        <td><strong>sessions</strong></td>
+        <td>_id, userId, sessionToken, ipAddress, userAgent, deviceInfo, isActive, lastActiveAt</td>
+        <td>Indexed on userId and isActive for fast lookup.</td>
+      </tr>
+      <tr>
+        <td><strong>refreshtokens</strong></td>
+        <td>_id, userId, sessionId, tokenHash, isUsed, isRevoked, expiresAt</td>
+        <td>Indexed on tokenHash. Reuse of a used token is treated as an attack.</td>
+      </tr>
+      <tr>
+        <td><strong>otps</strong></td>
+        <td>_id, userId, otpHash, type, expiresAt, isUsed</td>
+        <td>TTL index on expiresAt auto-deletes old OTPs after about 10 minutes.</td>
+      </tr>
+      <tr>
+        <td><strong>securityalerts</strong></td>
+        <td>_id, userId, alertType, severity, message, ipAddress, isResolved, resolvedAt</td>
+        <td>Compound index on userId, severity and isResolved.</td>
+      </tr>
+      <tr>
+        <td><strong>auditlogs</strong></td>
+        <td>_id, userId, userEmail, action, details, ipAddress, userAgent, createdAt</td>
+        <td>Append-only history. Records are not edited later.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h1 class="chapter-header">Chapter 5: Implementation and Visual Workflow</h1>
+
+  <h2>5.1 How the Website Works</h2>
+  <p>SecureAuth X has two journeys: one for a normal user and one for an administrator.</p>
+
+  <h3>5.1.1 End-User Journey</h3>
+  <ol>
+    <li><strong>Landing page:</strong> The home page introduces the project and security features. “Get Started” opens registration.</li>
+    <li><strong>Create account:</strong> The form checks password strength while typing. FastAPI saves an unverified user and emails a 6-digit OTP.</li>
+    <li><strong>Verify email:</strong> The user enters the OTP. If it is correct and not expired, <code>isVerified</code> becomes true.</li>
+    <li><strong>Login:</strong> Email and password are checked. If the account is locked, login is refused. After 5 failures, lockout starts for 30 minutes.</li>
+    <li><strong>MFA step:</strong> If MFA is on, the user enters the authenticator code or a backup code. Then the server creates a session, a JWT access token, an HttpOnly refresh cookie, and a CSRF token.</li>
+    <li><strong>Dashboard:</strong> The user sees a security score and shortcuts.</li>
+    <li><strong>Security page:</strong> The user can turn on MFA by scanning a QR code, save backup codes, and change password.</li>
+    <li><strong>Sessions page:</strong> Each login is shown as a card, for example “Chrome on Windows 11”, with IP and time. One click can logout that device.</li>
+    <li><strong>Silent refresh:</strong> When the 15-minute JWT expires, Axios catches the 401 error, calls the refresh API, stores the new access token in memory, and retries the request. The user usually does not notice this.</li>
+  </ol>
+
+  <h3>5.1.2 Admin Journey</h3>
+  <ol>
+    <li>Admin logs in with an account whose role is <code>Admin</code>.</li>
+    <li>Admin APIs are blocked for normal users.</li>
+    <li>The admin dashboard shows total users, active sessions, open alerts and graphs.</li>
+    <li>Admin can search a user, block or unblock, change role, or delete the account.</li>
+    <li>Alerts such as token reuse or brute-force lockout can be reviewed and marked resolved.</li>
+    <li>Audit logs show important security actions for later study.</li>
+  </ol>
+
+  <div class="page-break"></div>
+  <h2>5.2 Module-wise Screenshots of Input and Output Design</h2>
+  <p>The following screenshots show the actual user interface of SecureAuth X. Each screen is an input/output design of one module.</p>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.1 Landing Portal</span>
+      <span class="screenshot-route">Route: /</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> Navigation buttons ("Sign In", "Get Started", "Learn More") and responsive mobile drawer toggle. <strong>Output Design:</strong> Hero banner highlighting OWASP Top 10 compliance, core feature cards, animated security badges, and dynamic architecture summary.</div>
+    <img src="01_landing.png" class="screenshot-image" alt="Landing Page">
+  </div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.2 Secure Sign-In Portal</span>
+      <span class="screenshot-route">Route: /login</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> Email text field, password field with visibility toggle (eye icon), remember me checkbox, and "Sign In" button with loading spinner. <strong>Output Design:</strong> Inline validation messages, brute-force lockout warning banner, and CSRF token binding indicator.</div>
+    <img src="02_login.png" class="screenshot-image" alt="Login Page">
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.3 User Registration and Password Strength</span>
+      <span class="screenshot-route">Route: /register</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> First Name, Last Name, Email address, Password, and Confirm Password fields. <strong>Output Design:</strong> Dynamic multi-level password strength meter (Weak, Fair, Good, Strong) with real-time requirement checklist (length, uppercase, number, symbol).</div>
+    <img src="03_register.png" class="screenshot-image" alt="Register Page">
+  </div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.4 User Security Dashboard</span>
+      <span class="screenshot-route">Route: /dashboard</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> Quick-action security shortcuts, quick navigation tabs to Sessions, 2FA, and Audit logs. <strong>Output Design:</strong> Overall account security health score gauge (0–100%), verified identity badge, MFA status indicator, active session counter, and recent login summary.</div>
+    <img src="04_dashboard.png" class="screenshot-image" alt="Dashboard">
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.5 Security Settings and Password Management</span>
+      <span class="screenshot-route">Route: /security</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> Current password, new password, confirm new password fields, and MFA enable/disable toggle button. <strong>Output Design:</strong> Security posture checklist, password age indicator, and instant confirmation toast notification upon successful credential update.</div>
+    <img src="05_security.png" class="screenshot-image" alt="Security Settings">
+  </div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.6 Active Session Management</span>
+      <span class="screenshot-route">Route: /sessions</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> "Revoke This Session" button per device card, and global "Revoke All Other Sessions" security action. <strong>Output Design:</strong> Active device cards displaying detected browser (Chrome/Edge/Firefox), OS (Windows/Mac/Linux), IP address, last active timestamp, and "Current Device" badge.</div>
+    <img src="06_sessions.png" class="screenshot-image" alt="Sessions">
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.7 Two-Factor Authentication (TOTP) Enrollment</span>
+      <span class="screenshot-route">Route: /mfa</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> 6-digit TOTP verification code input boxes with auto-focus and clipboard paste support, plus "Verify & Activate" button. <strong>Output Design:</strong> Dynamically generated base64 QR code, manual entry secret key, and 8 single-use emergency backup codes with download/copy actions.</div>
+    <img src="07_mfa.png" class="screenshot-image" alt="MFA Setup">
+  </div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.8 (A) Admin Portal: User Governance & Management</span>
+      <span class="screenshot-route">Route: /admin (Users Tab)</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> Search filter bar, User status toggle (Active/Blocked), Role assignment (Admin/User), and account deletion triggers. <strong>Output Design:</strong> Platform KPI cards (Total Users, Verified Users, Active Sessions, Critical Alerts), User directory table with verification badges, and role indicators.</div>
+    <img src="08_admin_users.png" class="screenshot-image" alt="Admin Users Management">
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.8 (B) Admin Portal: Threat & Incident Management</span>
+      <span class="screenshot-route">Route: /admin (Alerts Tab)</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> Filter by severity (Critical, High, Medium, Low), incident status selector (Open/Resolved), and One-Click "Resolve Incident" action. <strong>Output Design:</strong> Real-time threat feed displaying event type (TOKEN_REUSE, BRUTE_FORCE, SUSPICIOUS_IP), client IP address, timestamp, and severity indicator badges.</div>
+    <img src="08_admin_alerts.png" class="screenshot-image" alt="Admin Threat Alerts">
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.8 (C) Admin Portal: Security Audit Log & Compliance Trail</span>
+      <span class="screenshot-route">Route: /admin (Audit Tab)</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> Audit event category filter, email lookup query, and date range selector. <strong>Output Design:</strong> Tamper-evident chronological audit log table recording user email, action performed, IP address, user agent, and ISO-8601 UTC timestamp.</div>
+    <img src="08_admin_audit.png" class="screenshot-image" alt="Admin Audit Log">
+  </div>
+
+  <div class="page-break"></div>
+
+  <div class="screenshot-block">
+    <div class="screenshot-header">
+      <span class="screenshot-title">5.2.9 Login History</span>
+      <span class="screenshot-route">Route: /login-history</span>
+    </div>
+    <div class="screenshot-caption"><strong>Input Design:</strong> Search filter by date range, IP filter, and status filter (Successful / Failed / Blocked). <strong>Output Design:</strong> Comprehensive login attempt history table displaying status badges (Green = Success, Red = Failed, Orange = Blocked), device metadata, and exact timestamp.</div>
+    <img src="09_history.png" class="screenshot-image" alt="Login History">
+  </div>
+
+  <h2>5.3 Security Incident Reports and Case Studies</h2>
+  <div class="callout-box">
+    <strong>Case Study 1: Stolen Refresh Token Reuse (CRITICAL)</strong><br>
+    <strong>What happened:</strong> An attacker copies an old refresh token and tries to call the refresh API again.<br>
+    <strong>What the system does:</strong> FastAPI sees that the token is already marked as used. It closes all sessions of that user, revokes remaining refresh tokens, creates a CRITICAL alert, and returns HTTP 401.<br>
+    <strong>Why this helps:</strong> Token theft is treated as a break-in, not as a normal refresh.
+  </div>
+  <div class="callout-box">
+    <strong>Case Study 2: Password Guessing / Brute Force (MEDIUM)</strong><br>
+    <strong>What happened:</strong> A bot enters 5 wrong passwords for the same email.<br>
+    <strong>What the system does:</strong> <code>loginAttempts</code> becomes 5 and <code>lockUntil</code> is set to 30 minutes later. Further tries return HTTP 423 Locked. A MEDIUM alert is stored for admin.<br>
+    <strong>Why this helps:</strong> Guessing is stopped automatically without waiting for a human.
+  </div>
+
+  <h2>5.4 Core Implementation Code Snippets (Python and FastAPI)</h2>
+  <p>The snippets below are from the real backend. They are kept short for the report.</p>
+
+  <h3>5.4.1 Password Hashing (<code>backend/app/core/security.py</code>)</h3>
+  <p class="simple-note">Simple meaning: we never save the real password. We save a Bcrypt hash and later compare hashes.</p>
+  <pre>
+from passlib.context import CryptContext
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+def hash_password(password: str) -&gt; str:
+    """Hashes password with adaptive cost factor 12 using bcrypt."""
+    return pwd_context.hash(password)
+
+def verify_password(plain_password: str, hashed_password: str) -&gt; bool:
+    """Performs constant-time password comparison to prevent timing attacks."""
+    try:
+        return pwd_context.verify(plain_password, hashed_password)
+    except Exception:
+        return False
+  </pre>
+
+  <h3>5.4.2 Refresh Token Rotation and Reuse Detection (<code>backend/app/api/auth.py</code>)</h3>
+  <p class="simple-note">Simple meaning: one refresh token can be used only once. Using it twice looks like theft.</p>
+  <pre>
+@router.post("/refresh")
+async def refresh_access_token(request: Request, response: Response, db=Depends(get_db)):
+    refresh_token = request.cookies.get("refreshToken")
+    if not refresh_token:
+        raise HTTPException(status_code=401, detail="Refresh token missing.")
+    token_hash = hash_token(refresh_token)
+    stored = await db.refreshtokens.find_one({"tokenHash": token_hash})
+    if not stored or stored.get("isRevoked"):
+        raise HTTPException(status_code=401, detail="Invalid or revoked refresh token.")
+
+    # REUSE ANOMALY DETECTION: Token already consumed!
+    if stored.get("isUsed"):
+        user_id = stored["userId"]
+        await db.sessions.update_many({"userId": user_id}, {"$set": {"isActive": False}})
+        await db.refreshtokens.update_many({"userId": user_id}, {"$set": {"isRevoked": True}})
+        await db.securityalerts.insert_one({
+            "userId": user_id, "alertType": "REFRESH_TOKEN_REUSE",
+            "severity": "CRITICAL", "message": "Token reuse detected. All sessions revoked.",
+            "createdAt": datetime.now(timezone.utc), "isResolved": False
+        })
+        raise HTTPException(status_code=401, detail="Compromised token family. Sessions revoked.")
+
+    await db.refreshtokens.update_one({"_id": stored["_id"]}, {"$set": {"isUsed": True}})
+    new_token = create_refresh_token(data={"sub": str(stored["userId"])})
+    await db.refreshtokens.insert_one({
+        "userId": stored["userId"], "sessionId": stored["sessionId"],
+        "tokenHash": hash_token(new_token), "isUsed": False, "isRevoked": False,
+        "expiresAt": datetime.now(timezone.utc) + timedelta(days=7)
+    })
+    return {"success": True, "accessToken": create_access_token(data={"sub": str(stored["userId"])})}
+  </pre>
+
+  <h3>5.4.3 CSRF Double-Submit Check (<code>backend/app/api/deps.py</code>)</h3>
+  <p class="simple-note">Simple meaning: cookie token and header token must be the same, otherwise the request is rejected.</p>
+  <pre>
+async def verify_csrf_token(request: Request):
+    """Enforces Double-Submit Cookie CSRF protection on mutating HTTP methods."""
+    if request.method in ["POST", "PUT", "DELETE", "PATCH"]:
+        header_token = request.headers.get("x-csrf-token")
+        cookie_token = request.cookies.get("csrf-token")
+        if not header_token or not cookie_token or header_token != cookie_token:
+            raise HTTPException(status_code=403, detail="CSRF token missing or mismatch.")
+    return True
+  </pre>
+
+  <div class="page-break"></div>
+  <h1 class="chapter-header">Chapter 6: Testing</h1>
+
+  <h2>6.1 Testing Methodology</h2>
+  <p>Testing was done to make sure the website works correctly and stays safe. Three levels were used.</p>
+  <h3>6.1.1 Unit Testing</h3>
+  <p>Small functions were tested separately, such as password hashing, password strength rules, OTP generation and TOTP code checking with PyOTP. Backend tests use <strong>Pytest</strong> (Python), not Jest.</p>
+  <h3>6.1.2 Integration Testing</h3>
+  <p>API routes were tested from registration to login, cookie setting, CSRF header check and MongoDB updates. HTTP calls were made with tools such as Pytest and HTTPX.</p>
+  <h3>6.1.3 Security Testing</h3>
+  <p>Security tests checked:</p>
+  <ul>
+    <li>Account lockout after 5 wrong logins.</li>
+    <li>CSRF rejection when the header is missing.</li>
+    <li>Normal users cannot open admin APIs.</li>
+    <li>Used refresh tokens cannot refresh again.</li>
+    <li>Expired OTP cannot verify an account.</li>
+  </ul>
+  <div class="callout-box">
+    <strong>Viva note:</strong> Unit test = one function. Integration test = many parts together. Security test = trying to break login rules.
+  </div>
+
+  <h2>6.2 Test Cases Execution Table</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Test ID</th>
+        <th>Test Description</th>
+        <th>Test Input</th>
+        <th>Expected Result</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>TC-01</strong></td>
+        <td>Valid user registration</td>
+        <td>Name: Jaydeep Wajave, Email: jaydeep@example.com, Password: Secure@2026</td>
+        <td>HTTP 201; unverified user created; OTP generated</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-02</strong></td>
+        <td>Weak password rejected</td>
+        <td>Email: weak@test.com, Password: 12345</td>
+        <td>HTTP 400; complexity rules not met</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-03</strong></td>
+        <td>Email OTP verification</td>
+        <td>Valid 6-digit OTP</td>
+        <td>HTTP 200; isVerified becomes true</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-04</strong></td>
+        <td>Expired email OTP</td>
+        <td>OTP older than 10 minutes</td>
+        <td>HTTP 400; “OTP has expired”</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-05</strong></td>
+        <td>Valid login</td>
+        <td>Registered email and correct password</td>
+        <td>HTTP 200; JWT access token and HttpOnly cookie set</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-06</strong></td>
+        <td>Brute-force lockout</td>
+        <td>5 wrong passwords</td>
+        <td>HTTP 423; account locked 30 minutes</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-07</strong></td>
+        <td>TOTP MFA login</td>
+        <td>Valid 6-digit authenticator code</td>
+        <td>HTTP 200; full session created</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-08</strong></td>
+        <td>Backup code used once</td>
+        <td>Valid backup recovery code</td>
+        <td>HTTP 200; that backup code is removed</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-09</strong></td>
+        <td>CSRF protection</td>
+        <td>POST without x-csrf-token header</td>
+        <td>HTTP 403 Forbidden</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-10</strong></td>
+        <td>Refresh token replay</td>
+        <td>Reuse of an already used refresh token</td>
+        <td>All sessions closed; CRITICAL alert; HTTP 401</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+      <tr>
+        <td><strong>TC-11</strong></td>
+        <td>Admin route protection</td>
+        <td>Normal user calls GET /api/admin/stats</td>
+        <td>HTTP 403; not enough permission</td>
+        <td style="color:#16a34a;font-weight:700;">PASS</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>All listed test cases passed during project evaluation. Expected results matched actual results.</p>
+
+  <div class="page-break"></div>
+  <h1 class="chapter-header">Chapter 7: Conclusion and Future Scope</h1>
+
+  <h2>7.1 Summary of Work</h2>
+  <p>SecureAuth X is a complete internship project for secure login and identity management. It was built with FastAPI (Python 3.11), React 18, HTML5, CSS3, JavaScript and MongoDB. The system does not use Express.js as the backend.</p>
+  <p>The project shows that a student can implement real security ideas in simple steps: verify email, hash passwords, add MFA, use short JWT tokens, store refresh tokens in HttpOnly cookies, lock accounts after failed logins, protect forms with CSRF tokens, and keep login history plus admin alerts.</p>
+  <p>Because of these features, a stolen password is no longer enough to take over an account. Users can also see their devices and close unknown sessions. Admin can watch the whole platform from one dashboard.</p>
+
+  <h2>7.2 Limitations</h2>
+  <ul>
+    <li><strong>In-memory request limits:</strong> Extra API rate limiting on one computer memory is not enough if many servers are used. Redis can be added later.</li>
+    <li><strong>Email sending:</strong> OTP email is sent directly through SMTP. A large company would use a message queue so emails do not slow down login.</li>
+    <li><strong>No hardware keys yet:</strong> The project supports app-based TOTP and email OTP, but not YubiKey / WebAuthn fingerprint keys.</li>
+  </ul>
+
+  <h2>7.3 Learning Outcomes</h2>
+  <ul>
+    <li>Learned how to hash passwords with Bcrypt and why plain-text passwords should never be stored.</li>
+    <li>Learned JWT access tokens, refresh token rotation, and HttpOnly cookies in simple practical terms.</li>
+    <li>Implemented MFA using TOTP QR codes and backup codes.</li>
+    <li>Built a full-stack app with React 18 frontend and FastAPI backend talking to MongoDB.</li>
+    <li>Practised CSRF protection, security headers, Docker and Nginx reverse proxy.</li>
+    <li>Prepared documentation and test cases suitable for college viva.</li>
+  </ul>
+
+  <h2>7.4 Possible Enhancements (Future Scope)</h2>
+  <ul>
+    <li><strong>WebAuthn / FIDO2:</strong> Passwordless login using fingerprint, Face ID or hardware keys.</li>
+    <li><strong>Redis:</strong> Shared session and rate-limit storage for more than one server.</li>
+    <li><strong>Risk-based login:</strong> Extra checks if login comes from a new country or impossible travel time.</li>
+    <li><strong>SSO:</strong> Login with Google, Microsoft or GitHub using OAuth2 / OpenID Connect.</li>
+  </ul>
+
+  <div class="page-break"></div>
+  <h1 class="chapter-header">References</h1>
+  <h2>R.1 IEEE Format</h2>
+  <ol>
+    <li>Open Web Application Security Project, “OWASP Top Ten Web Application Security Risks,” OWASP Foundation, 2021. [Online]. Available: https://owasp.org/www-project-top-ten/</li>
+    <li>D. M’Raihi, S. Machani, M. Pei, and J. Rydell, “TOTP: Time-Based One-Time Password Algorithm,” IETF RFC 6238, May 2011.</li>
+    <li>M. Jones, J. Bradley, and N. Sakimura, “JSON Web Token (JWT),” IETF RFC 7519, May 2015.</li>
+    <li>E. Rescorla, “The Transport Layer Security (TLS) Protocol Version 1.3,” IETF RFC 8446, Aug. 2018.</li>
+    <li>N. Provos and D. Mazières, “A Future-Adaptable Password Scheme,” in Proc. of the USENIX Annual Technical Conference, 1999, pp. 81–91.</li>
+    <li>FastAPI Documentation, “FastAPI,” [Online]. Available: https://fastapi.tiangolo.com/</li>
+    <li>MongoDB Documentation, “MongoDB Manual,” [Online]. Available: https://www.mongodb.com/docs/</li>
+    <li>React Documentation, “React 18,” [Online]. Available: https://react.dev/</li>
+  </ol>
+  <h2>R.2 APA Format</h2>
+  <ol>
+    <li>OWASP Foundation. (2021). <em>OWASP Top 10: 2021</em>. OWASP.org.</li>
+    <li>Stuttard, P., &amp; Pinto, M. (2011). <em>The Web Application Hacker’s Handbook</em> (2nd ed.). John Wiley &amp; Sons.</li>
+    <li>Chacon, S., &amp; Straub, B. (2014). <em>Pro Git</em> (2nd ed.). Apress.</li>
+  </ol>
+
+  <div class="page-break"></div>
+  <h1 class="chapter-header">Appendices</h1>
+
+  <h2>Appendix 1: Source Code Directory Structure</h2>
+  <pre>
+task6/
+├── backend/
+│   ├── main.py               # FastAPI app, CORS, security headers, routers
+│   ├── requirements.txt      # FastAPI, Motor, Passlib, PyOTP, python-jose
+│   ├── Dockerfile            # Python 3.11 container
+│   └── app/
+│       ├── api/
+│       │   ├── auth.py       # Register, login, MFA, refresh, password reset
+│       │   ├── users.py      # Profile, sessions, security logs
+│       │   ├── admin.py      # Admin stats, user control, alerts
+│       │   └── deps.py       # Current user, admin check, CSRF guard
+│       └── core/
+│           ├── database.py   # Async Motor MongoDB connection
+│           └── security.py   # JWT, Bcrypt, CSRF and OTP helpers
+├── database/
+│   └── schema.md             # MongoDB schema notes
+├── deployment/
+│   ├── docker-compose.yml    # FastAPI + MongoDB + Nginx
+│   └── nginx.conf            # Reverse proxy rules
+└── frontend/
+    ├── src/
+    │   ├── components/       # UI components and background canvas
+    │   ├── context/          # AuthContext (login state)
+    │   ├── layouts/          # Dashboard and auth layouts
+    │   ├── pages/            # Home, Login, Register, MFA, Dashboard, Admin
+    │   ├── services/         # Axios client with token refresh
+    │   └── App.jsx           # React Router
+    └── vite.config.js        # Vite proxy to FastAPI :5000
+  </pre>
+
+  <div class="page-break"></div>
+  <h2>Appendix 2: Internship Completion Certificate Template</h2>
+  <div style="border: 2px solid #0f2b48; padding: 24px; text-align: center; border-radius: 8px; background: rgba(255,255,255,0.95); margin-top: 15px;">
+    <h3 style="letter-spacing: 2px; text-transform: uppercase; color: #0f2b48; font-size: 13pt; margin-top:0;">Certificate of Internship Completion</h3>
+    <p style="margin: 15px 0;">This is to certify that</p>
+    <p style="font-size: 14pt; font-weight: 800; border-bottom: 1.5px solid #0f2b48; display: inline-block; padding: 0 40px; color: #0c1b2a;">Jaydeep Wajave</p>
+    <p style="margin: 15px 0;">Student ID / Roll No: __________________________________________________<br>
+    Department of Computer Science &amp; Information Technology, __________________________________________<br>
+    has successfully completed a software engineering internship from<br>
+    <strong>Date: ____________________ to Date: ____________________</strong> at ____________________.</p>
+    <p>During the internship, the candidate worked as a <strong>Full Stack Intern</strong> on the project titled:</p>
+    <p style="font-size: 12pt; font-weight: 700; color: #0369a1; margin: 10px 0;">“SecureAuth X: Secure Login, MFA and Identity Management Platform”</p>
+    <p style="margin: 20px 0;">The candidate developed the project using FastAPI (Python 3.11), React 18, HTML5, CSS3, JavaScript and MongoDB, and applied security practices such as JWT, MFA, OTP, CSRF protection and session management.</p>
+    <div style="display: flex; justify-content: space-between; margin-top: 45px; text-align: left;">
+      <div>
+        <p>___________________________________</p>
+        <p><strong>Authorized Signatory / HR</strong></p>
+        <p>Date: ___________________________</p>
+      </div>
+      <div style="text-align: right;">
+        <p>___________________________________</p>
+        <p><strong>Industry Guide / Mentor</strong></p>
+        <p>Company Seal</p>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top: 28px;">Appendix 3: Academic Guide and Student Meet Record</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 10%; text-align: center;">Meet No.</th>
+        <th style="width: 14%;">Timeline</th>
+        <th style="width: 46%;">Topics Discussed / Milestone</th>
+        <th style="width: 30%;">Guide’s Feedback and Signature</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="text-align:center;">01</td>
+        <td>Week 1</td>
+        <td>Problem statement and OWASP Top 10 study.</td>
+        <td>Approved scope. Focus on MFA. [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;">02</td>
+        <td>Week 3</td>
+        <td>Requirement analysis, feasibility study and Agile model.</td>
+        <td>Well structured NFRs. [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;">03</td>
+        <td>Week 5</td>
+        <td>Architecture, UML and MongoDB schema.</td>
+        <td>Include token reuse logic. [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;">04</td>
+        <td>Week 8</td>
+        <td>FastAPI backend: Bcrypt, JWT rotation and CSRF cookies.</td>
+        <td>Verified secure cookies. [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;">05</td>
+        <td>Week 11</td>
+        <td>React 18 frontend, UI and Axios interceptors.</td>
+        <td>Smooth user experience. [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;">06</td>
+        <td>Week 13</td>
+        <td>Pytest / API testing and test case documentation.</td>
+        <td>Test cases passed. [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;">07</td>
+        <td>Week 15</td>
+        <td>Docker, Nginx and draft report review.</td>
+        <td>Report format approved. [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;">08</td>
+        <td>Week 16</td>
+        <td>Final demonstration, viva preparation and submission.</td>
+        <td>Approved for submission. [ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ]</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</body>
+</html>
